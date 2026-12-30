@@ -30,7 +30,7 @@ SolidCompression=yes
 WizardStyle=modern
 VersionInfoDescription=Pictus V2 Setup
 VersionInfoVersion=1.7.0.0
-LicenseFile=..\..\source\Pictus\license_en.txt
+LicenseFile=..\..\LICENSE
 SetupLogging=yes
 CloseApplications=yes
 
@@ -44,7 +44,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [Files]
 Source: "..\..\releases\Pictus V2.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\..\Readme.md"; DestDir: "{app}"; DestName: "README.md"; Flags: ignoreversion
-Source: "..\..\source\Pictus\license_en.txt"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
+Source: "..\..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
 
 [Icons]
 Name: "{autoprograms}\Pictus V2"; Filename: "{app}\{#MyAppExeName}"

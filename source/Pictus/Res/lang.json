@@ -430,8 +430,8 @@
 			"English": "About",
 			"Swedish": "Om",
 			"Description": {
-				"English": "This software is free open software, released under the MIT license.",
-				"Swedish": "Denna mjukvara är fri öppen mjukvara, licensierad under MIT-licensen."
+				"English": "This software is source-available under the Zeax Source-Available License v1 (ZSAL v1).",
+				"Swedish": "Denna mjukvara är källkodstillgänglig under Zeax Source-Available License v1 (ZSAL v1)."
 			},
 			"IJG": {
 				"English": "This software is based in part on the work of the Independent JPEG Group.",

@@ -74,6 +74,7 @@ modules:
       - install -Dm644 packaging/flatpak/io.github.jetarndt.PictusV2.desktop /app/share/applications/io.github.jetarndt.PictusV2.desktop
       - install -Dm644 packaging/flatpak/io.github.jetarndt.PictusV2.png /app/share/icons/hicolor/256x256/apps/io.github.jetarndt.PictusV2.png
       - install -Dm644 packaging/flatpak/io.github.jetarndt.PictusV2.metainfo.xml /app/share/metainfo/io.github.jetarndt.PictusV2.metainfo.xml
+      - install -Dm644 LICENSE /app/share/licenses/io.github.jetarndt.PictusV2/LICENSE
       - rm -rf /app/include /app/lib/wx /app/lib/cmake /app/lib/pkgconfig /app/bin/wx-config /app/bin/wxrc*
       - rm -f /app/lib/libGLEW.a /app/lib/libGLU.a
     sources:

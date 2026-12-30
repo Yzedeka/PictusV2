@@ -95,3 +95,7 @@ The executable is written to `build/bin/Pictus V2.exe`.
 - **Default photo app**: the Windows installer registers Pictus V2 for common image formats, and Settings → Interface includes a button that registers the current build and opens Windows Default Apps settings.
 - **Rust core**: low-level pixel filters plus Lanczos3 resampling, color/HLS and palette conversions, rotation/geometry helpers, bitstream conversion, and 4x4 matrix math live in `rust/pictus_core`.
 - Automatic image-cache memory is capped at 8 MiB and the working set is trimmed after loading.
+
+## License
+
+Pictus V2 is source-available under the [Zeax Source-Available License v1 (ZSAL v1)](LICENSE). See [LICENSE](LICENSE) for the full terms.

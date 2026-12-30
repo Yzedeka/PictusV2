@@ -26,12 +26,15 @@ install -m 755 "$BINARY" "$STAGE/usr/bin/pictus-v2"
 strip "$STAGE/usr/bin/pictus-v2" 2>/dev/null || true
 install -m 644 "$ROOT/packaging/linux/pictus-v2.desktop" "$STAGE/usr/share/applications/pictus-v2.desktop"
 install -m 644 "$ROOT/assets/logo.png" "$STAGE/usr/share/pixmaps/pictus-v2.png"
+install -m 644 "$ROOT/LICENSE" "$STAGE/usr/share/doc/pictus-v2/LICENSE"
 
 cat > "$STAGE/usr/share/doc/pictus-v2/copyright" <<'EOF'
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: Pictus V2
 Source: https://github.com/JetArndt/PictusV2
-Comment: Continued fork of Pictus by Pontus Mårdnäs.
+Comment: Continued fork of Pictus.
+License: ZSAL-1.0
+ See /usr/share/doc/pictus-v2/LICENSE for the full Zeax Source-Available License v1 text.
 EOF
 
 if [[ -z "${DEPENDS:-}" ]] && command -v dpkg-shlibdeps >/dev/null 2>&1; then
