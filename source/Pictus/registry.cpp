@@ -77,7 +77,7 @@ namespace Reg {
 		cfg.Mouse.OnMouseExtra2Dbl = pt.get<App::MouseAction>("Settings.OnMouseExtra2Dbl", App::MouseAction::MouseDisable);
 
 		cfg.Render.BackgroundColor = pt.get<Img::Color>("Settings.BackgroundColor", { 0xff, 0xff, 0xff, 0xff });
-		cfg.Render.BlackBackground = pt.get<bool>("Settings.BlackBackground", false);
+		cfg.Render.BlackBackground = pt.get<bool>("Settings.BlackBackground", true);
 		cfg.Render.Mode = ParseBackgroundMode(pt.get<std::string>("Settings.BackgroundMode", "Solid"));
 		cfg.Render.MagFilter = pt.get<Filter::Mode>("Settings.MagFilter", Filter::Mode::Bilinear);
 		cfg.Render.MinFilter = pt.get<Filter::Mode>("Settings.MinFilter", Filter::Mode::Bilinear);

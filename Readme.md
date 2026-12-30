@@ -90,8 +90,8 @@ The executable is written to `build/bin/Pictus V2.exe`.
 
 ### Settings highlights
 
-- **Dark mode** is enabled by default (Settings → Interface → Dark mode).
-- **Background color** supports a solid color with the full color picker, plus a **See-through** mode.
+- **Dark mode** is enabled by default and themes the whole app — title bar, viewer, status bar, settings pages, dialogs, and native controls — and switching it in Settings → Interface updates every open window cleanly.
+- **Dark grey background** is enabled by default for images (matching the dark UI); disable it to use a custom solid color with the full color picker, or switch to **See-through** mode.
 - **Default photo app**: the Windows installer registers Pictus V2 for common image formats, and Settings → Interface includes a button that registers the current build and opens Windows Default Apps settings.
 - **Rust core**: low-level pixel filters plus Lanczos3 resampling, color/HLS and palette conversions, rotation/geometry helpers, bitstream conversion, and 4x4 matrix math live in `rust/pictus_core`.
 - Automatic image-cache memory is capped at 8 MiB and the working set is trimmed after loading.

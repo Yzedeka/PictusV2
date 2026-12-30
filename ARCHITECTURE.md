@@ -42,8 +42,10 @@ foundation/imaging libraries, and a Windows Explorer thumbnail provider.
   - **See-through**: layered top-level window with a color-keyed transparent
     background (chroma key `#FF00FF`), so the window behind shows through.
 - **Theme**: `theme.*` applies dark mode by default (DWM dark title bars,
-  uxtheme dark control themes, dark backgrounds/foregrounds) and can restore
-  the light system palette from Settings → Interface → Dark mode.
+  uxtheme dark control themes, dark backgrounds/foregrounds) recursively and
+  can restore the light system palette from Settings → Interface → Dark mode.
+  `status_bar.*` provides a custom themed status bar so the bottom bar stays
+  dark in the viewer, and native controls are re-themed cleanly when toggled.
 - **Working-set trimming**: `Win::TrimWorkingSet` runs after initial show and
   after image loads/switches to return unused pages to the OS.
 - **Image cache**: `imagecache.*` is the facade over background loading.

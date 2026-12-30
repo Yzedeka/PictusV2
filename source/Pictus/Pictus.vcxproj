@@ -254,6 +254,7 @@
     <ClCompile Include="settings.cpp" />
     <ClCompile Include="settings_layout.cpp" />
     <ClCompile Include="settings_page.cpp" />
+    <ClCompile Include="status_bar.cpp" />
     <ClCompile Include="dlg_color.cpp" />
     <ClCompile Include="dlg_interface.cpp" />
     <ClCompile Include="dlg_view.cpp" />
@@ -342,6 +343,7 @@
     <ClInclude Include="settings.h" />
     <ClInclude Include="settings_layout.h" />
     <ClInclude Include="settings_page.h" />
+    <ClInclude Include="status_bar.h" />
     <ClInclude Include="dlg_color.h" />
     <ClInclude Include="dlg_interface.h" />
     <ClInclude Include="dlg_view.h" />

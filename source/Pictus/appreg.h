@@ -37,11 +37,13 @@ namespace Reg {
 		Filter::Mode MagFilter;
 		Filter::Mode MinFilter;
 		Img::Color BackgroundColor;
-		bool BlackBackground = false;
+		bool BlackBackground = true;
 		BackgroundMode Mode = BackgroundMode::Solid;
 
 		Img::Color BackgroundTintColor() const {
-			return BlackBackground ? Img::Color(0xff, 0, 0, 0) : BackgroundColor;
+			// The former "black background" option is now a dark grey that
+			// matches the dark UI and is enabled by default.
+			return BlackBackground ? Img::Color(0xff, 32, 32, 32) : BackgroundColor;
 		}
 
 		Img::Color EffectiveBackgroundColor() const {

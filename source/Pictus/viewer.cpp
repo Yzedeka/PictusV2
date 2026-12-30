@@ -13,7 +13,9 @@
 #include "getevent.h"
 #include "viewer.h"
 #include "viewer_status.h"
+#include "status_bar.h"
 #include "theme.h"
+#include "res_viewer.h"
 
 #include "config.h"
 
@@ -28,6 +30,15 @@
 #include <wx/msgdlg.h>
 #include <wx/filedlg.h>
 #include <wx/clipbrd.h>
+#include <wx/icon.h>
+#include <wx/sizer.h>
+
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
 
 const wchar_t* App::Viewer::AppTitle = L"Pictus V2";
 
@@ -243,6 +254,25 @@ namespace App {
 		}
 
 		Create(nullptr, -1, L"Pictus V2", winPos, winSize, wxDEFAULT_FRAME_STYLE);
+
+#ifdef _WIN32
+		HICON hIcon = static_cast<HICON>(LoadImageW(
+			GetModuleHandleW(nullptr),
+			MAKEINTRESOURCEW(IDI_APP_MAIN),
+			IMAGE_ICON,
+			0,
+			0,
+			LR_DEFAULTSIZE));
+		if (hIcon != nullptr) {
+			wxIcon icon;
+			if (icon.CreateFromHICON(hIcon)) {
+				SetIcon(icon);
+			}
+			else {
+				DestroyIcon(hIcon);
+			}
+		}
+#endif
 	}
 
 
@@ -308,7 +338,7 @@ namespace App {
 		}
 
 		m_viewPort.Init();
-		m_statusBar = CreateStatusBar(7);
+		m_statusBar = new StatusBar(this);
 
 		int widths[] = {
 			StatFieldZoomWidth,
@@ -321,6 +351,12 @@ namespace App {
 		};
 
 		m_statusBar->SetStatusWidths(7, widths);
+
+		auto* rootSizer = new wxBoxSizer(wxVERTICAL);
+		rootSizer->Add(m_viewPort.Canvas(), wxSizerFlags(1).Expand());
+		rootSizer->Add(m_statusBar, wxSizerFlags(0).Expand());
+		SetSizer(rootSizer);
+		Layout();
 
 		m_statusBar->Show(m_cfg.View.ShowStatusBar);
 
@@ -777,6 +813,9 @@ namespace App {
 				// The window should be resized some way.
 				SizeInt newSize;
 				SizeInt windowEdges = wxToSize(GetSize()) - ClientRect().Dimensions();
+				if (m_statusBar != nullptr && m_statusBar->IsShown()) {
+					windowEdges.Height += m_statusBar->GetSize().GetHeight();
+				}
 
 				if (m_viewPort.ZoomMode() == App::ZoomFitImage) {
 					// The image should _also_ be resized to fit some way.

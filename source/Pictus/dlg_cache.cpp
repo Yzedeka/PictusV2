@@ -1,5 +1,6 @@
 #include "dlg_cache.h"
 #include "registry.h"
+#include "theme.h"
 #include "wintypes.h"
 #include "settings_layout.h"
 #include <wx/sizer.h>
@@ -56,7 +57,10 @@ namespace App
 
 	void SetPageCache::UpdateControls()
 	{
-		m_cacheSize->Enable(!m_autoLimit->GetValue());
+		// Use read-only instead of disabled: native disabled edit controls fall
+		// back to a white background under Windows dark mode.
+		m_cacheSize->SetEditable(!m_autoLimit->GetValue());
+		Win::ApplyTheme(this);
 	}
 
 	void SetPageCache::PerformUpdateFromSettings(const Reg::Settings &settings)

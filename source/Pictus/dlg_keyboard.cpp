@@ -38,7 +38,25 @@ namespace App
 		m_currentId{0}
 	{
 		auto assignedBox = new wxStaticBoxSizer(wxVERTICAL, this, Win::GetStringWx(SIDSettingsKeyboardAssigned));
+#ifdef _WIN32
+		m_assigned = new wxListView(assignedBox->GetStaticBox(), wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLC_REPORT | wxLC_NO_HEADER | wxLC_SINGLE_SEL);
+		{
+			auto* header = new wxPanel(assignedBox->GetStaticBox());
+			auto* headerSizer = new wxBoxSizer(wxHORIZONTAL);
+			auto addHeader = [&](StringID sid, int width) {
+				auto* label = new wxStaticText(header, wxID_ANY, Win::GetStringWx(sid));
+				label->SetMinSize(wxSize(width, -1));
+				headerSizer->Add(label, wxSizerFlags(0).Border(wxLEFT | wxRIGHT, 4));
+			};
+			addHeader(SIDSettingsKeyboardKey, 82);
+			addHeader(SIDSettingsKeyboardModifiers, 82);
+			addHeader(SIDSettingsKeyboardAction, 292);
+			header->SetSizer(headerSizer);
+			assignedBox->Add(header, wxSizerFlags(0).Expand().Border(wxLEFT | wxRIGHT, 5));
+		}
+#else
 		m_assigned = new wxListView(assignedBox->GetStaticBox(), wxID_ANY, wxDefaultPosition, wxDefaultSize);
+#endif
 		assignedBox->Add(m_assigned, StaticBoxInnerPadding(0));
 		ResetAssigned();
 		//m_assigned->Style(LVS_EX_FULLROWSELECT | LVS_EX_DOUBLEBUFFER | LVS_EX_LABELTIP | LVS_EX_ONECLICKACTIVATE);
@@ -112,6 +130,9 @@ namespace App
 		}
 		m_functions->Bind(wxEVT_CHOICE, [=](wxCommandEvent& event) {
 			auto row = m_assigned->GetFirstSelected();
+			if (row == -1) {
+				return;
+			}
 			auto index = m_assigned->GetItemData(row);
 
 			auto clientData = dynamic_cast<ActionClientData*>(m_functions->GetClientObject(m_functions->GetSelection()));
@@ -145,9 +166,9 @@ namespace App
 
 	void SetKeyboard::ResetAssigned() const
 	{
-		m_assigned->AppendColumn(Win::GetStringWx(SIDSettingsKeyboardKey), wxLIST_FORMAT_LEFT);
-		m_assigned->AppendColumn(Win::GetStringWx(SIDSettingsKeyboardModifiers), wxLIST_FORMAT_LEFT);
-		m_assigned->AppendColumn(Win::GetStringWx(SIDSettingsKeyboardAction), wxLIST_FORMAT_LEFT);
+		m_assigned->AppendColumn(Win::GetStringWx(SIDSettingsKeyboardKey), wxLIST_FORMAT_LEFT, 90);
+		m_assigned->AppendColumn(Win::GetStringWx(SIDSettingsKeyboardModifiers), wxLIST_FORMAT_LEFT, 90);
+		m_assigned->AppendColumn(Win::GetStringWx(SIDSettingsKeyboardAction), wxLIST_FORMAT_LEFT, 300);
 	}
 
 	void SetKeyboard::AddShortcut(int &row, int &id)
@@ -176,6 +197,9 @@ namespace App
 	void SetKeyboard::OnSetShortcutCombo(KeyboardPress kp)
 	{
 		auto row = m_assigned->GetFirstSelected();
+		if (row == -1) {
+			return;
+		}
 		auto shortcutIndex = m_assigned->GetItemData(row);
 
 		SetShortcutCombo(kp, shortcutIndex);
@@ -242,7 +266,7 @@ namespace App
 	{
 		bool enable = (m_assigned->GetFirstSelected() != -1);
 		m_removeAssigned->Enable(enable);
-		m_functions->Enable(enable);
-		m_keypress->Enable(enable);
+		// Keep the choice and keypress controls enabled so their native windows
+		// stay dark themed; the handlers above ignore input without a selection.
 	}
 }

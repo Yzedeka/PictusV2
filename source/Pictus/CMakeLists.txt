@@ -61,6 +61,7 @@ set(PICTUS_CPP_SRCS
 		settings.cpp
 		settings_layout.cpp
 		settings_page.cpp
+		status_bar.cpp status_bar.h
 		theme.cpp theme.h
 		reg_color_translator.cpp
 		reg_filter_mode_translator.cpp

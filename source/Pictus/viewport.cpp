@@ -40,11 +40,7 @@ namespace App {
 	}
 
 	bool ViewPort::PerformOnCreate() {
-		m_canvas->SetPosition({0, 0});
-		m_canvas->SetSize(320, 200);
 		m_canvas->Show(true);
-		m_canvas->GetSize();
-
 		return true;
 	}
 

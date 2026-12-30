@@ -29,6 +29,8 @@
 #include <wx/frame.h>
 
 namespace App {
+	class StatusBar;
+
 	class Viewer:public wxFrame, public Img::MessageReceiver {
 	public:
 		static const wchar_t* AppTitle;
@@ -206,7 +208,7 @@ namespace App {
 		Win::WindowComposition m_composition;
 		Win::Timer m_trimTimer;
 
-		wxStatusBar* m_statusBar;
+		StatusBar* m_statusBar;
 
 		std::mutex m_mutexNotification;
 

@@ -28,6 +28,7 @@ namespace App {
 
 	public:
 		void SetCanvas(wxWindow* canvas);
+		wxWindow* Canvas() const { return m_canvas; }
 		bool SetRenderer(Win::Renderer::Ptr renderer);
 		void SetRedrawStrategy(Win::RedrawStrategy::Ptr strategy);
 

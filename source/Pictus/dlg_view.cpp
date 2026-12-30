@@ -1,5 +1,6 @@
 #include "dlg_view.h"
 #include "registry.h"
+#include "theme.h"
 #include "wintypes.h"
 #include <wx/sizer.h>
 #include <wx/statbox.h>
@@ -95,6 +96,7 @@ namespace App
 		{
 			pm->Enable(newState);
 		}
+		Win::ApplyTheme(this);
 	}
 
 	wxChoice* SetView::SetupFilterBox(wxWindow* parent)

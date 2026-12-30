@@ -19,6 +19,8 @@ namespace App {
 	wxWindow *RendererFactory::CreateCanvas(wxWindow* parent)
 	{
 		int args[] = {WX_GL_RGBA, WX_GL_DOUBLEBUFFER, 0};
-		return new wxGLCanvas(parent, wxID_ANY, args, wxDefaultPosition, wxDefaultSize, wxFULL_REPAINT_ON_RESIZE);
+		auto* canvas = new wxGLCanvas(parent, wxID_ANY, args, wxDefaultPosition, wxDefaultSize, wxFULL_REPAINT_ON_RESIZE);
+		canvas->SetName("ThemeSkip");
+		return canvas;
 	}
 }

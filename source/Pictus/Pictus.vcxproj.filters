@@ -98,6 +98,9 @@
     <ClCompile Include="settings_page.cpp">
       <Filter>Settings</Filter>
     </ClCompile>
+    <ClCompile Include="status_bar.cpp">
+      <Filter>Viewer</Filter>
+    </ClCompile>
     <ClCompile Include="dlg_color.cpp">
       <Filter>Settings\Pages\View</Filter>
     </ClCompile>
@@ -339,6 +342,9 @@
     </ClInclude>
     <ClInclude Include="settings_page.h">
       <Filter>Settings</Filter>
+    </ClInclude>
+    <ClInclude Include="status_bar.h">
+      <Filter>Viewer</Filter>
     </ClInclude>
     <ClInclude Include="dlg_color.h">
       <Filter>Settings\Pages\View</Filter>

@@ -113,12 +113,9 @@ namespace App
 
 	void SetColor::UpdateModeControls()
 	{
-		const bool enableColor = m_mode->GetSelection() != static_cast<int>(Reg::BackgroundMode::SeeThrough);
-		m_colorPicker->Enable(enableColor);
-		m_saturation->Enable(enableColor);
-		m_rgb->Enable(enableColor);
-		m_hls->Enable(enableColor);
-		m_previewPanel->Enable(enableColor);
+		// Keep the color controls enabled in both modes: native disabled spin
+		// controls are not themed correctly in Windows dark mode, and keeping the
+		// selected color editable while See-through is active is harmless.
 	}
 
 	void SetColor::UpdateControls()
